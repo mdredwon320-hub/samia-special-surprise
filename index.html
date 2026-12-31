@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#160f1c">
+<title>For Samia — A Little Something</title>
+<style>
+:root{--bg:#160f1c;--rose:#f3a6b9;--cream:#fff5ed;--muted:#d9c6ce;--gold:#f2d49a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#593044 0,#241523 38%,var(--bg) 75%);color:var(--cream);font-family:Georgia,'Times New Roman',serif;line-height:1.7}button{font:inherit}.wrap{width:min(760px,100%);margin:auto;padding:24px}.hero{min-height:94vh;display:grid;place-items:center;text-align:center;padding:60px 22px}.eyebrow{letter-spacing:.28em;text-transform:uppercase;font:11px Arial,sans-serif;color:var(--gold)}h1{font-size:clamp(42px,10vw,76px);line-height:1.08;font-weight:400;margin:22px 0;color:#fff0e8}.script{font-style:italic;color:var(--rose)}.lead{max-width:540px;margin:18px auto 30px;color:var(--muted);font-size:18px}.btn{border:1px solid #d88ba4;background:linear-gradient(135deg,#a94468,#71304e);color:white;border-radius:999px;padding:13px 24px;cursor:pointer;box-shadow:0 10px 35px #0005}.btn.secondary{background:transparent;border-color:#765263}.section{padding:70px 0;border-top:1px solid #ffffff18}.section h2{text-align:center;font-size:clamp(28px,6vw,42px);font-weight:400;color:var(--rose);line-height:1.2}.copy{max-width:610px;margin:22px auto;color:var(--muted);font-size:18px;text-align:center}.memory{margin:28px auto;max-width:570px;padding:26px;border:1px solid #f3a6b944;border-radius:22px;background:#ffffff08;text-align:center}.memory .date{font:11px Arial,sans-serif;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}.photo-note{border:1px dashed #d88ba477;border-radius:18px;padding:28px;margin:20px auto;max-width:520px;color:#d9c6ce;text-align:center;background:#ffffff05}.heart{font-size:42px;color:var(--rose);text-align:center}.question{text-align:center;padding:55px 18px 90px}.question h2{font-size:clamp(34px,8vw,54px)}.answers{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px}.footer{text-align:center;color:#a98f9b;font:12px Arial,sans-serif;padding:24px}.music{position:fixed;right:14px;bottom:14px;z-index:5;border:1px solid #d88ba477;background:#251522eF;color:#fff;border-radius:999px;padding:10px 14px;font:12px Arial,sans-serif;cursor:pointer}.hidden{display:none}.reveal{animation:fade .9s ease both}@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+<div><div class="eyebrow">A small page, with a big feeling</div><h1>For <span class="script">Samia</span></h1><p class="lead">Some people make an ordinary day feel like a memory worth keeping. You are one of those people.</p><button class="btn" id="open">Open your little surprise ♥</button></div>
+</section>
+<div class="wrap">
+<section class="section" id="story">
+<h2>What does love mean?</h2>
+<p class="copy">To me, love is not about owning someone, rushing them, or asking them to become someone else. It is listening, respecting, being honest, showing up, and making room for each other to grow.</p>
+<p class="copy">It is choosing kindness on ordinary days, celebrating the little things, and caring about someone's happiness—not just the moments that make us happy.</p>
+<div class="heart">♡</div>
+</section>
+<section class="section">
+<h2>A moment I remember</h2>
+<div class="memory"><div class="date">A little memory</div><p>That day, after the Argentina match, when we were going upstairs together, you asked me why I wasn't smiling.</p><p>Maybe you didn't realise it, but that small question stayed with me. And then you showed me the picture you had drawn of me. It was such a simple moment, but it became special in my memory.</p></div>
+<p class="copy">Sometimes it is not grand gestures that stay with us. Sometimes it is a question, a smile, or a little drawing.</p>
+</section>
+<section class="section">
+<h2>What I hope to give</h2>
+<p class="copy">I cannot promise a perfect story. I can promise to try to be thoughtful, to communicate honestly, to respect your choices, to support your dreams, and to keep learning how to care in the right way.</p>
+<p class="copy">You deserve to feel safe, respected, appreciated, and free to be yourself.</p>
+</section>
+<section class="section">
+<h2>One last thing…</h2>
+<div class="question"><div class="heart">♡</div><h2>Would you let me make more beautiful memories with you?</h2><p class="copy">No pressure, Samia. Whatever your answer is, I will respect it. I just wanted you to know how special you are to me.</p><div class="answers"><button class="btn" id="yes">I'd like that ♥</button><button class="btn secondary" id="later">I need some time</button></div><p id="reply" class="copy hidden" aria-live="polite"></p></div>
+</section>
+</div>
+</main>
+<button class="music" id="music" aria-label="Start gentle background music">♫ Play soft music</button>
+<div class="footer">Made with care · Just for you</div>
+<script>
+const openBtn=document.getElementById('open');
+openBtn.addEventListener('click',()=>{document.getElementById('story').scrollIntoView({behavior:'smooth'});startMusic();});
+let audioCtx=null,playing=false,interval=null;
+function startMusic(){if(playing)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();playing=true;document.getElementById('music').textContent='♫ Music playing';const notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23];let i=0;interval=setInterval(()=>{if(!playing)return;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=notes[i++%notes.length];gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.035,audioCtx.currentTime+.08);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+1.15);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+1.2);},650);}catch(e){document.getElementById('music').textContent='♫ Music unavailable';}}
+document.getElementById('music').addEventListener('click',()=>{if(!playing){startMusic();}else{playing=false;clearInterval(interval);document.getElementById('music').textContent='♫ Play soft music';}});
+document.getElementById('yes').addEventListener('click',()=>{const p=document.getElementById('reply');p.textContent='That makes me smile. Thank you for being open to it. ♥';p.classList.remove('hidden');});
+document.getElementById('later').addEventListener('click',()=>{const p=document.getElementById('reply');p.textContent='Of course. Take all the time you need. Your comfort matters most. ♡';p.classList.remove('hidden');});
+</script>
+</body></html>
